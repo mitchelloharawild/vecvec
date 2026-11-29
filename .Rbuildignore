@@ -9,3 +9,6 @@
 ^revdep$
 ^.*-checklogs.*$
 ^_dev$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

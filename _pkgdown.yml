@@ -1,0 +1,6 @@
+url: https://pkg.mitchelloharawild.com/vecvec/
+template:
+  bootstrap: 5
+
+development:
+  mode: auto
