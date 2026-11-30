@@ -20,7 +20,7 @@ License: MIT + file LICENSE
 Imports:
     cli,
     rlang,
-    S7 (>= 0.2.2),
+    S7 (>= 1.0.0),
     stats,
     utils,
     vctrs
