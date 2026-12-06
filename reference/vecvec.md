@@ -56,7 +56,7 @@ to test whether an object is a `vecvec`.
 vv <- vecvec(Sys.Date(), rnorm(3), letters)
 vv
 #> <vecvec[30]>
-#>  [1] 2026-11-30  0.4681544  0.3629513 -1.3045435 a          b         
+#>  [1] 2026-12-06  0.4681544  0.3629513 -1.3045435 a          b         
 #>  [7] c          d          e          f          g          h         
 #> [13] i          j          k          l          m          n         
 #> [19] o          p          q          r          s          t         
@@ -65,7 +65,7 @@ vv
 # .[i] Indexing works like a flat vector
 vv[c(1L, 3L, 7L)]
 #> <vecvec[3]>
-#> [1] 2026-11-30 0.3629513  c         
+#> [1] 2026-12-06 0.3629513  c         
 
 # .[[i]] drops to the original vector type
 vv[[2L]]

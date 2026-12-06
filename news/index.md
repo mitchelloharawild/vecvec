@@ -2,6 +2,8 @@
 
 ## vecvec 2.0.0
 
+CRAN release: 2026-11-30
+
 ### Improvements
 
 - The ALTREP base vector of vecvec 1.5.0 is gone. A `vecvec` whose
