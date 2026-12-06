@@ -319,7 +319,7 @@ test_that("vecvecs saved by vecvec 1.4.0 can be read", {
 test_that("a mixed-type vecvec whose index was replaced errors", {
   x <- vecvec(1:2, "c")
   y <- x
-  attr(y, "vecvec_x") <- NULL
+  attr(y, "x") <- NULL
   expect_error(format(y), "stored vectors")
 })
 

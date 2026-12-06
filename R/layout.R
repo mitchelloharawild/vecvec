@@ -13,7 +13,8 @@
 # * mixed-type ("indexed"): anything else (several slots, or a slot that isn't
 #   atomic, like a record or a data frame). The data of the vecvec is an integer
 #   index into the concatenation of the slots, which are kept as a list in the
-#   `vecvec_x` attribute.
+#   `x` attribute. This is where S7 stores the `x` property, so S7 treats it as
+#   one (S7_data() drops it, and str() shows it once, as `@x`).
 #
 # Both forms keep `dim`, `dimnames` and `names` on the data, as base R does.
 #
@@ -29,7 +30,7 @@
 
 vv_layout_attrs <- c("dim", "dimnames", "names")
 vv_ptype_attr <- "vecvec_ptype"
-vv_slots_attr <- "vecvec_x"
+vv_slots_attr <- "x"
 vv_mixed_attr <- "vecvec_mixed"
 
 # Is `x` stored in the single-type form?
@@ -91,7 +92,7 @@ vv_slots <- function(x) {
   if (!is.null(p)) {
     return(list(vv_typed_slot(x, p)))
   }
-  slots <- attr(x, vv_slots_attr, exact = TRUE) %||% vv_legacy_slots(x)
+  slots <- attr(x, vv_slots_attr, exact = TRUE)
   if (is.null(slots)) {
     cli::cli_abort(
       c(
@@ -102,13 +103,6 @@ vv_slots <- function(x) {
     )
   }
   slots
-}
-
-# vecvec <= 1.4.0 stored an integer index with the slots in an `x` attribute
-# (e.g. in objects saved with saveRDS()). They are read as mixed-type vecvecs,
-# and anything made from them has the current layout (see vv_rebuild()).
-vv_legacy_slots <- function(x) {
-  if (is.integer(x)) attr(x, "x", exact = TRUE)
 }
 
 # The single slot of a single-type vecvec: its data with the attributes of the
@@ -338,7 +332,7 @@ vv_new_data <- function(slots, index) {
     return(data)
   }
 
-  attributes(index) <- c(layout, list(vecvec_x = slots))
+  attributes(index) <- c(layout, list(x = slots))
   index
 }
 
@@ -346,11 +340,12 @@ vv_new_data <- function(slots, index) {
 # `index`. The dim, dimnames and names of `index` are used for the result.
 vv_rebuild <- function(x, slots, index = vv_index(x)) {
   at <- attributes(x)
-  if (!is.null(at[["x"]])) {
-    # From the layout of vecvec <= 1.4.0, whose (saved) class definition reads
-    # `@x` from this attribute: use the current definition for plain vecvecs.
-    at[["x"]] <- NULL
-    if (identical(class(x)[[1L]], "vecvec::vecvec")) at[["S7_class"]] <- class_vecvec
+  if (!is.null(at[["S7_class"]]) && identical(class(x)[[1L]], "vecvec::vecvec")) {
+    # Saved by vecvec <= 1.4.0 (with S7 < 1.0.0), as an integer index with the
+    # slots in `x`: the same as a mixed-type vecvec, but the saved class
+    # definition reads `@x` only from that attribute, so it can't hold a
+    # single-type vecvec. Use the current definition for plain vecvecs.
+    at[["S7_class"]] <- class_vecvec
   }
   at <- at[!names(at) %in% c(vv_layout_attrs, vv_ptype_attr, vv_slots_attr, vv_mixed_attr)]
   out <- vv_new_data(slots, index)
