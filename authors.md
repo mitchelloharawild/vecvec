@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/mitchelloharawild/vecvec/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/mitchelloharawild/vecvec/blob/v2.0.0/DESCRIPTION)
 
 O'Hara-Wild M (2026). *vecvec: Construct Mixed Type Data Structures with
 Vectors of Vectors*. R package version 2.0.0,
