@@ -417,19 +417,52 @@ vv_abort_outdated_class <- function() {
 # that vecvec computed itself).
 vv_construct <- function(class, x, i = seq_len(sum(list_sizes(x)))) {
   if (!identical(class, class_vecvec)) return(class(x, i))
+  new_vecvec(x, i)
+}
+
+#' Create a vecvec without validation
+#'
+#' A low-level constructor for code that creates many `vecvec`s from vectors
+#' that are already known to be valid, such as packages extending
+#' [class_vecvec]. It gives the same result as `class(x, i)`, but skips S7's
+#' construction checks and the validation of `x`, which dominate the time
+#' taken to create a short `vecvec`.
+#'
+#' @param x A list of vectors. It is not checked, so each element must be a
+#'   vector (see [vctrs::obj_is_vector()]).
+#' @param i An integer vector giving the location of each element in `x` as if
+#'   they were combined in order. Defaults to all of their elements, in order.
+#' @param class The S7 class to create: [class_vecvec] or a class extending
+#'   it. Calling `class()` with no arguments must create an (empty) object,
+#'   and any further properties of the class take the values they have in it.
+#'
+#' @return An object of S7 class `class`.
+#'
+#' @seealso [vecvec()] and [class_vecvec] for the validating constructors.
+#'
+#' @examples
+#' new_vecvec(list(1:3, letters[1:2]))
+#'
+#' @export
+new_vecvec <- function(x = list(), i = seq_len(sum(list_sizes(x))), class = class_vecvec) {
   out <- vv_new_data(x, i)
-  attributes(out) <- c(attributes(out), vv_object_attrs())
+  attributes(out) <- c(attributes(out), vv_object_attrs(class))
   out
 }
 
-# The attributes S7 gives a plain vecvec (its class, and how S7 records the S7
-# class, which depends on the version of S7). They're taken from an empty
-# vecvec made in this session, once.
-vv_object_attrs <- function() {
-  if (is.null(vv_object_cache$attrs)) {
-    at <- attributes(class_vecvec())
-    vv_object_cache$attrs <- at[!names(at) %in% c(vv_layout_attrs, vv_ptype_attr, vv_slots_attr)]
+# The attributes S7 gives an object of `class` (its class, and how S7 records
+# the S7 class, which depends on the version of S7) and its other properties.
+# They're taken from an empty object of `class`, made once in this session
+# (and again if `class` is redefined, e.g. by pkgload::load_all()).
+vv_object_attrs <- function(class = class_vecvec) {
+  key <- paste0(attr(class, "package", exact = TRUE), "::", attr(class, "name", exact = TRUE))
+  entry <- vv_object_cache[[key]]
+  if (is.null(entry) || !identical(entry$class, class)) {
+    at <- attributes(class())
+    at <- at[!names(at) %in% c(vv_layout_attrs, vv_ptype_attr, vv_slots_attr, vv_mixed_attr)]
+    entry <- list(class = class, attrs = at)
+    vv_object_cache[[key]] <- entry
   }
-  vv_object_cache$attrs
+  entry$attrs
 }
 vv_object_cache <- new.env(parent = emptyenv())

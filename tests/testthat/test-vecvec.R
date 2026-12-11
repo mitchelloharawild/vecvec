@@ -67,3 +67,25 @@ test_that("c() of zero-length vecvecs", {
   expect_identical(c(v, v[0]), c(v))
   expect_identical(vctrs::vec_c(v[0]), v[0])
 })
+
+test_that("new_vecvec() matches the validating constructor", {
+  expect_identical(new_vecvec(list(1:3, letters[1:2])), class_vecvec(list(1:3, letters[1:2])))
+  expect_identical(new_vecvec(list(1:3)), class_vecvec(list(1:3)))
+  expect_identical(new_vecvec(), class_vecvec())
+  expect_identical(
+    new_vecvec(list(1:3, letters[1:2]), c(4L, 1L)),
+    class_vecvec(list(1:3, letters[1:2]), c(4L, 1L))
+  )
+})
+
+test_that("new_vecvec() creates objects of classes extending class_vecvec", {
+  my_vecvec <- S7::new_class("my_vecvec", parent = class_vecvec, package = NULL)
+  x <- new_vecvec(list(1:3, c(1.5, 2.5)), class = my_vecvec)
+  expect_identical(x, my_vecvec(list(1:3, c(1.5, 2.5))))
+  expect_identical(unvecvec(x), c(1, 2, 3, 1.5, 2.5))
+
+  # A redefined class (as with pkgload::load_all()) isn't given the old one's
+  # attributes
+  my_vecvec <- S7::new_class("my_vecvec", parent = class_vecvec, package = NULL)
+  expect_identical(new_vecvec(list(1:3), class = my_vecvec), my_vecvec(list(1:3)))
+})

@@ -1,5 +1,12 @@
 # vecvec (development version)
 
+## New features
+
+* New `new_vecvec()` creates a `vecvec`, or an object of a class extending
+  `class_vecvec`, without validation. It gives the same result as
+  `class_vecvec(x, i)` but skips S7's construction checks, for packages that
+  create many short `vecvec`s from vectors already known to be valid.
+
 # vecvec 2.0.0
 
 ## Improvements
