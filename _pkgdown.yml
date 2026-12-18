@@ -1,5 +1,12 @@
 url: https://pkg.mitchelloharawild.com/vecvec/
 template:
+  opengraph:
+    image:
+      src: pkgdown/social-card.png
+      alt: "The vecvec hex sticker"
+    twitter:
+      creator: "@mitchoharawild"
+      card: summary
   bootstrap: 5
 
 development:
