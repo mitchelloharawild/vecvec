@@ -2,6 +2,15 @@
 
 ## vecvec (development version)
 
+### New features
+
+- New
+  [`new_vecvec()`](https://pkg.mitchelloharawild.com/vecvec/dev/reference/new_vecvec.md)
+  creates a `vecvec`, or an object of a class extending `class_vecvec`,
+  without validation. It gives the same result as `class_vecvec(x, i)`
+  but skips S7’s construction checks, for packages that create many
+  short `vecvec`s from vectors already known to be valid.
+
 ## vecvec 2.0.0
 
 CRAN release: 2026-11-30
@@ -372,8 +381,9 @@ should continue to work.
 
 ### Breaking changes
 
-- Removed `new_vecvec()`, which is replaced by `class_vecvec` for S7
-  consistency.
+- Removed
+  [`new_vecvec()`](https://pkg.mitchelloharawild.com/vecvec/dev/reference/new_vecvec.md),
+  which is replaced by `class_vecvec` for S7 consistency.
 - Extension packages building new vecvec data types will need to use S7
   classes that have the parent class `class_vecvec`.
 - The internal data structure for `vecvec` objects has been overhauled.
@@ -444,7 +454,8 @@ CRAN release: 2025-06-29
 
 ### New features
 
-- `new_vecvec()` and
+- [`new_vecvec()`](https://pkg.mitchelloharawild.com/vecvec/dev/reference/new_vecvec.md)
+  and
   [`vecvec()`](https://pkg.mitchelloharawild.com/vecvec/dev/reference/vecvec.md)
   class constructors.
 - [`unvecvec()`](https://pkg.mitchelloharawild.com/vecvec/dev/reference/unvecvec.md)

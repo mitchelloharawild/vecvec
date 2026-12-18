@@ -37,6 +37,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vecvec-development-version">vecvec (development version)<a class="anchor" aria-label="anchor" href="#vecvec-development-version"></a></h2>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>New <code><a href="../reference/new_vecvec.html">new_vecvec()</a></code> creates a <code>vecvec</code>, or an object of a class extending <code>class_vecvec</code>, without validation. It gives the same result as <code>class_vecvec(x, i)</code> but skips S7’s construction checks, for packages that create many short <code>vecvec</code>s from vectors already known to be valid.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.0" id="vecvec-200">vecvec 2.0.0<a class="anchor" aria-label="anchor" href="#vecvec-200"></a></h2><p class="text-muted">CRAN release: 2026-11-30</p>
@@ -164,7 +168,7 @@
 <p>The <code>vecvec</code> class has been reimplemented using S7, replacing the previous vctrs implementation. Existing code using <code>vecvec</code> objects should continue to work.</p>
 <div class="section level3">
 <h3 id="breaking-changes-1-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-0-0"></a></h3>
-<ul><li>Removed <code>new_vecvec()</code>, which is replaced by <code>class_vecvec</code> for S7 consistency.</li>
+<ul><li>Removed <code><a href="../reference/new_vecvec.html">new_vecvec()</a></code>, which is replaced by <code>class_vecvec</code> for S7 consistency.</li>
 <li>Extension packages building new vecvec data types will need to use S7 classes that have the parent class <code>class_vecvec</code>.</li>
 <li>The internal data structure for <code>vecvec</code> objects has been overhauled. In practice these internal indices should not be used by users or developers, as the structure can change in the future to accommodate faster variants for special cases (<a href="https://github.com/mitchelloharawild/vecvec/issues/7" class="external-link">#7</a>).</li>
 </ul></div>
@@ -216,7 +220,7 @@
 <div class="section level3">
 <h3 id="new-features-0-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-1-0"></a></h3>
 <ul><li>
-<code>new_vecvec()</code> and <code><a href="../reference/vecvec.html">vecvec()</a></code> class constructors.</li>
+<code><a href="../reference/new_vecvec.html">new_vecvec()</a></code> and <code><a href="../reference/vecvec.html">vecvec()</a></code> class constructors.</li>
 <li>
 <code><a href="../reference/unvecvec.html">unvecvec()</a></code> class deconstructor to reduce back to atomic vectors.</li>
 <li>
