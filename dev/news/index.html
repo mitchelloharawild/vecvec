@@ -41,6 +41,10 @@
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>New <code><a href="../reference/new_vecvec.html">new_vecvec()</a></code> creates a <code>vecvec</code>, or an object of a class extending <code>class_vecvec</code>, without validation. It gives the same result as <code>class_vecvec(x, i)</code> but skips S7’s construction checks, for packages that create many short <code>vecvec</code>s from vectors already known to be valid.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>Fixed undefined behaviour (misaligned pointer use, reported by CRAN’s UBSan checks) when combining or materialising empty vectors in compiled code.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.0" id="vecvec-200">vecvec 2.0.0<a class="anchor" aria-label="anchor" href="#vecvec-200"></a></h2><p class="text-muted">CRAN release: 2026-11-30</p>
