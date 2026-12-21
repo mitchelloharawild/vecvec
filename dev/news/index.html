@@ -42,8 +42,13 @@
 <ul><li>New <code><a href="../reference/new_vecvec.html">new_vecvec()</a></code> creates a <code>vecvec</code>, or an object of a class extending <code>class_vecvec</code>, without validation. It gives the same result as <code>class_vecvec(x, i)</code> but skips S7’s construction checks, for packages that create many short <code>vecvec</code>s from vectors already known to be valid.</li>
 </ul></div>
 <div class="section level3">
+<h3 id="improvements-development-version">Improvements<a class="anchor" aria-label="anchor" href="#improvements-development-version"></a></h3>
+<ul><li>The vectors of a mixed-type <code>vecvec</code> are now stored in its <code>x</code> attribute, where S7 keeps the <code>x</code> property, so <code><a href="https://rdrr.io/r/utils/str.html" class="external-link">str()</a></code> shows them once (as <code>@x</code>) and <code><a href="https://rconsortium.github.io/S7/reference/S7_data.html" class="external-link">S7::S7_data()</a></code> drops them. Mixed-type <code>vecvec</code>s saved with vecvec 2.0.0 can still be read.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>Fixed undefined behaviour (misaligned pointer use, reported by CRAN’s UBSan checks) when combining or materialising empty vectors in compiled code.</li>
+<ul><li><p>Fixed undefined behaviour (misaligned pointer use, reported by CRAN’s UBSan checks) when combining or materialising empty vectors in compiled code.</p></li>
+<li><p>vctrs operations now keep the names of a <code>vecvec</code>: <code><a href="https://vctrs.r-lib.org/reference/vec_slice.html" class="external-link">vec_slice()</a></code> (and so <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">dplyr::filter()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">dplyr::slice()</a></code>) of a mixed-type <code>vecvec</code>, and <code><a href="https://vctrs.r-lib.org/reference/vec_bind.html" class="external-link">vec_rbind()</a></code> of data frames with <code>vecvec</code> columns, dropped them.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

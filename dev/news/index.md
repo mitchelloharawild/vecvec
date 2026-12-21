@@ -11,11 +11,31 @@
   but skips S7’s construction checks, for packages that create many
   short `vecvec`s from vectors already known to be valid.
 
+### Improvements
+
+- The vectors of a mixed-type `vecvec` are now stored in its `x`
+  attribute, where S7 keeps the `x` property, so
+  [`str()`](https://rdrr.io/r/utils/str.html) shows them once (as `@x`)
+  and
+  [`S7::S7_data()`](https://rconsortium.github.io/S7/reference/S7_data.html)
+  drops them. Mixed-type `vecvec`s saved with vecvec 2.0.0 can still be
+  read.
+
 ### Bug fixes
 
 - Fixed undefined behaviour (misaligned pointer use, reported by CRAN’s
   UBSan checks) when combining or materialising empty vectors in
   compiled code.
+
+- vctrs operations now keep the names of a `vecvec`:
+  [`vec_slice()`](https://vctrs.r-lib.org/reference/vec_slice.html) (and
+  so
+  [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html)
+  and
+  [`dplyr::slice()`](https://dplyr.tidyverse.org/reference/slice.html))
+  of a mixed-type `vecvec`, and
+  [`vec_rbind()`](https://vctrs.r-lib.org/reference/vec_bind.html) of
+  data frames with `vecvec` columns, dropped them.
 
 ## vecvec 2.0.0
 
