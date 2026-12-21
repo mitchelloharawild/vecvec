@@ -19,6 +19,10 @@
 * Fixed undefined behaviour (misaligned pointer use, reported by CRAN's UBSan
   checks) when combining or materialising empty vectors in compiled code.
 
+* vctrs operations now keep the names of a `vecvec`: `vec_slice()` (and so
+  `dplyr::filter()` and `dplyr::slice()`) of a mixed-type `vecvec`, and
+  `vec_rbind()` of data frames with `vecvec` columns, dropped them.
+
 # vecvec 2.0.0
 
 ## Improvements

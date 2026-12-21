@@ -10,10 +10,10 @@
 #   plain vector, and restoring puts back the attributes of `to`, which has
 #   the same type.
 # * mixed-type: a data frame. Each row holds the (shared) list of stored
-#   vectors of the vecvec it came from, and its index into them. Slicing and
-#   combining keeps the rows with their stored vectors, so restoring needs only
-#   the class of `to`. (A mixed-type `to` from vctrs is usually an empty
-#   prototype, so the rows can't refer to it instead.)
+#   vectors of the vecvec it came from, and its (named) index into them.
+#   Slicing and combining keeps the rows with their stored vectors, so
+#   restoring needs only the class of `to`. (A mixed-type `to` from vctrs is
+#   usually an empty prototype, so the rows can't refer to it instead.)
 #
 # vctrs only combines the proxies of vectors of one type (it casts them to
 # their common type first), so casts between vecvecs give the vctrs type of
@@ -27,11 +27,12 @@
 
 method(vec_proxy, class_vecvec) <- function(x, ...) {
   if (vv_is_single(x)) {
-    attributes(x) <- NULL
+    attributes(x) <- list(names = names(x))
     return(x)
   }
   i <- vv_index(x)
-  if (!is.null(attributes(i))) attributes(i) <- NULL
+  # The index keeps the names, which vctrs slices and combines with it
+  if (!is.null(attributes(i))) attributes(i) <- list(names = names(i))
   new_data_frame(list(x = vv_rep_list(vv_slots(x), length(i)), i = i))
 }
 method(vec_restore, class_vecvec) <- function(x, to, ...) {

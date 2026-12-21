@@ -76,6 +76,23 @@ test_that("vctrs::vec_slice preserves vecvec class", {
   expect_true(is_vecvec(vec_slice(vv, 1:3)))
 })
 
+test_that("names are kept by vec_slice(), vec_c() and vec_rbind()", {
+  vvs <- list(
+    typed = vecvec(1:3),
+    mixed = vecvec(1:2, "a"),
+    record = vecvec(vctrs::new_rcrd(list(a = 1:2)), "a")
+  )
+  for (vv in vvs) {
+    names(vv) <- c("p", "q", "r")
+    expect_identical(names(vec_slice(vv, c(3, 1, 3))), c("r", "p", "r"))
+    expect_identical(names(vec_c(vv[2:3], vv[1])), c("q", "r", "p"))
+    expect_identical(names(vec_c(vv[1], unname(vv[2]))), c("p", ""))
+    df <- vec_rbind(tibble::tibble(x = vv[1:2]), tibble::tibble(x = vv[3]))
+    expect_identical(names(df$x), c("p", "q", "r"))
+    expect_null(names(vec_slice(unname(vv), 1:2)))
+  }
+})
+
 # proxy / restore roundtrip -----------------------------------------------
 
 test_that("vctrs proxy/restore roundtrip is lossless", {
