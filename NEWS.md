@@ -7,6 +7,11 @@
   `class_vecvec(x, i)` but skips S7's construction checks, for packages that
   create many short `vecvec`s from vectors already known to be valid.
 
+## Bug fixes
+
+* Fixed undefined behaviour (misaligned pointer use, reported by CRAN's UBSan
+  checks) when combining or materialising empty vectors in compiled code.
+
 # vecvec 2.0.0
 
 ## Improvements

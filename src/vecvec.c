@@ -83,6 +83,8 @@ SEXP vecvec_index_check(SEXP index, SEXP size) {
 
 static void copy_atomic(SEXP to, R_xlen_t at, SEXP from) {
   R_xlen_t n = XLENGTH(from);
+  // Skip empty vectors, whose data pointer is the misaligned sentinel (void *) 1
+  if (n == 0) return;
   switch (TYPEOF(from)) {
   case LGLSXP: memcpy(LOGICAL(to) + at, LOGICAL_RO(from), n * sizeof(int)); break;
   case INTSXP: memcpy(INTEGER(to) + at, INTEGER_RO(from), n * sizeof(int)); break;
