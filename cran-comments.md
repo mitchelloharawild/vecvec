@@ -1,24 +1,17 @@
 ## Test environments
-* local ubuntu 24.04 install, R 4.6.2 and R-devel (r90655)
+* local ubuntu 24.04 install, R 4.6.2
+* GitHub Actions: ubuntu-latest (devel, release, oldrel-1 to oldrel-4),
+  windows-latest (devel, release), macos-latest (release)
+* win-builder (devel)
+* R-devel with clang ASan and UBSan (rhub/clang-asan, rhub/clang-ubsan)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-* Days since last update: 3
-
-  This release comes soon after 1.5.0 because it replaces the ALTREP base
-  vector introduced there, which broke code that copies vectors in C (such as
-  `tidyr::gather()` in the ggtime package). A `vecvec` of a single type is now
-  stored as an ordinary vector of its values, and ALTREP is no longer used. The
-  major version reflects breaking changes to how vctrs treats `vecvec`s.
+This release fixes the UBSan error in the M1-SAN additional checks
+(misaligned pointer use when copying empty vectors in C).
 
 ## Reverse dependencies
 
-We checked the 2 reverse dependencies, comparing R CMD check results across
-CRAN and dev versions of this package.
-
-* ggtime: no changes.
-* mixtime: needs the update submitted before this version (0.5.1), which
-  works with this and earlier versions of vecvec. mixtime 0.5.0 relies on
-  how vecvec's vctrs methods worked before. I maintain mixtime.
+All reverse dependencies have been checked and there were no changes to worse.
