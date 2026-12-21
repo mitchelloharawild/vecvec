@@ -31,6 +31,8 @@
 vv_layout_attrs <- c("dim", "dimnames", "names")
 vv_ptype_attr <- "vecvec_ptype"
 vv_slots_attr <- "x"
+# Where vecvec 2.0.0 stored the slots (read from objects it saved)
+vv_slots_attr_v2 <- "vecvec_x"
 vv_mixed_attr <- "vecvec_mixed"
 
 # Is `x` stored in the single-type form?
@@ -92,7 +94,7 @@ vv_slots <- function(x) {
   if (!is.null(p)) {
     return(list(vv_typed_slot(x, p)))
   }
-  slots <- attr(x, vv_slots_attr, exact = TRUE)
+  slots <- attr(x, vv_slots_attr, exact = TRUE) %||% attr(x, vv_slots_attr_v2, exact = TRUE)
   if (is.null(slots)) {
     cli::cli_abort(
       c(
@@ -347,7 +349,7 @@ vv_rebuild <- function(x, slots, index = vv_index(x)) {
     # single-type vecvec. Use the current definition for plain vecvecs.
     at[["S7_class"]] <- class_vecvec
   }
-  at <- at[!names(at) %in% c(vv_layout_attrs, vv_ptype_attr, vv_slots_attr, vv_mixed_attr)]
+  at <- at[!names(at) %in% c(vv_layout_attrs, vv_ptype_attr, vv_slots_attr, vv_slots_attr_v2, vv_mixed_attr)]
   out <- vv_new_data(slots, index)
   attributes(out) <- c(attributes(out), at)
   out
@@ -459,7 +461,7 @@ vv_object_attrs <- function(class = class_vecvec) {
   entry <- vv_object_cache[[key]]
   if (is.null(entry) || !identical(entry$class, class)) {
     at <- attributes(class())
-    at <- at[!names(at) %in% c(vv_layout_attrs, vv_ptype_attr, vv_slots_attr, vv_mixed_attr)]
+    at <- at[!names(at) %in% c(vv_layout_attrs, vv_ptype_attr, vv_slots_attr, vv_slots_attr_v2, vv_mixed_attr)]
     entry <- list(class = class, attrs = at)
     vv_object_cache[[key]] <- entry
   }

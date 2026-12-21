@@ -316,6 +316,18 @@ test_that("vecvecs saved by vecvec 1.4.0 can be read", {
   expect_identical(old[c(1, 2)]@x, list("a", 3.5))
 })
 
+test_that("vecvecs saved by vecvec 2.0.0 can be read", {
+  # The layout of vecvec 2.0.0: as now, but with the slots in `vecvec_x`
+  old <- vecvec(3.5, c("a", "b"))
+  names(attributes(old))[names(attributes(old)) == "x"] <- "vecvec_x"
+  expect_identical(format(old), c("3.5", "a", "b"))
+  expect_identical(old@x, list(3.5, c("a", "b")))
+  new <- old[c(1, 2)]
+  expect_null(attr(new, "vecvec_x"))
+  expect_identical(new@x, list(3.5, "a"))
+  expect_true(vv_is_typed(old[2:3]))
+})
+
 test_that("a mixed-type vecvec whose index was replaced errors", {
   x <- vecvec(1:2, "c")
   y <- x

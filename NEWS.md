@@ -7,6 +7,13 @@
   `class_vecvec(x, i)` but skips S7's construction checks, for packages that
   create many short `vecvec`s from vectors already known to be valid.
 
+## Improvements
+
+* The vectors of a mixed-type `vecvec` are now stored in its `x` attribute,
+  where S7 keeps the `x` property, so `str()` shows them once (as `@x`) and
+  `S7::S7_data()` drops them. Mixed-type `vecvec`s saved with vecvec 2.0.0
+  can still be read.
+
 ## Bug fixes
 
 * Fixed undefined behaviour (misaligned pointer use, reported by CRAN's UBSan
