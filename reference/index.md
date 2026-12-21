@@ -10,6 +10,8 @@
   [`cov()`](https://pkg.mitchelloharawild.com/vecvec/reference/masked-cor.md)
   [`cor()`](https://pkg.mitchelloharawild.com/vecvec/reference/masked-cor.md)
   : Correlation, Variance and Covariance
+- [`new_vecvec()`](https://pkg.mitchelloharawild.com/vecvec/reference/new_vecvec.md)
+  : Create a vecvec without validation
 - [`unvecvec()`](https://pkg.mitchelloharawild.com/vecvec/reference/unvecvec.md)
   **\[stable\]** : Coerce a vector of vectors to a single typed vector
 - [`vecvec()`](https://pkg.mitchelloharawild.com/vecvec/reference/vecvec.md)
