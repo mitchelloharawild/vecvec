@@ -1,4 +1,4 @@
-# vecvec (development version)
+# vecvec 2.1.0
 
 ## New features
 
