@@ -358,6 +358,22 @@ test_that("values of a type read back from a file are still of that type", {
   expect_true(vv_is_typed(vctrs::vec_ptype2(x, y)))
 })
 
+test_that("types with S7 objects read back from a file are still of that type", {
+  unit <- S7::new_class("vv_unit", package = "vecvectest", properties = list(n = S7::class_numeric))
+  x <- vecvec(structure(c(1, 2), class = "vv_s7_type", unit = unit(n = 1)))
+  y <- unserialize(serialize(x, NULL))
+  expect_true(vv_is_typed(c(x, y)))
+  expect_true(vv_is_typed(vctrs::vec_c(x, y)))
+  expect_true(vv_is_typed(vctrs::vec_ptype2(x, y)))
+
+  # Types with different properties or classes are still different
+  z <- vecvec(structure(c(1, 2), class = "vv_s7_type", unit = unit(n = 2)))
+  expect_false(vv_is_typed(c(x, z)))
+  other <- S7::new_class("vv_other", package = "vecvectest", properties = list(n = S7::class_numeric))
+  z <- vecvec(structure(c(1, 2), class = "vv_s7_type", unit = other(n = 1)))
+  expect_false(vv_is_typed(c(x, z)))
+})
+
 test_that("single-type c(), rep(), is.na() and arithmetic match the plain vector", {
   for (v in list(c(1.5, NA, 3), c(2L, NA), c(TRUE, NA), c("a", NA), c(1i, NA), as.raw(1:2),
                  as.Date("2024-01-01") + 0:1, factor(c("p", "q")))) {

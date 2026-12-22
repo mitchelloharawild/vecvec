@@ -160,12 +160,21 @@ vv_is_identity <- function(i, n) {
     isFALSE(is.unsorted(i, na.rm = FALSE, strictly = TRUE))
 }
 
-# Are `x` and `y` (prototypes) the same type? The constructors of S7 classes in
-# a prototype get new environments when it's deserialised (e.g. with
-# readRDS()), so closure environments are ignored: the same type read back from
-# a file is still the same type.
+# Are `x` and `y` (prototypes) the same type? Closure environments and S7 class
+# definitions are new copies when deserialised (e.g. with readRDS()), so they're
+# ignored: the same type read back from a file is still the same type.
 vv_same_type <- function(x, y) {
-  identical(x, y) || identical(x, y, ignore.environment = TRUE)
+  identical(x, y) ||
+    identical(vv_drop_s7_class(x), vv_drop_s7_class(y), ignore.environment = TRUE)
+}
+
+# Remove S7 class definitions from nested attributes, keeping the class names
+vv_drop_s7_class <- function(x) {
+  at <- attributes(x)
+  if (is.null(at) || is.environment(x) || is.function(x)) return(x)
+  at <- at[setdiff(names(at), c("_S7_class", "S7_class"))]
+  attributes(x) <- NULL
+  list(x, lapply(at, vv_drop_s7_class))
 }
 
 # Group `keys` by type (see vv_same_type()), numbering groups in order of

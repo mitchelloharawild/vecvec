@@ -1,5 +1,10 @@
 # vecvec (development version)
 
+## Bug fixes
+
+* Types containing S7 objects are still the same type when read back from a file
+  (e.g. with `readRDS()`), so combining them gives a single-type `vecvec`.
+
 # vecvec 2.1.0
 
 ## New features
