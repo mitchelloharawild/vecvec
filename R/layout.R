@@ -145,9 +145,9 @@ vv_slot_key <- function(slot) {
 }
 
 # Is a slot only missing values of no particular type (a bare logical vector
-# of NAs)?
+# of NAs)? An empty logical vector is of logical type.
 vv_is_unspecified <- function(slot) {
-  is.logical(slot) && is.null(attributes(slot)) && all(is.na(slot))
+  is.logical(slot) && length(slot) > 0L && is.null(attributes(slot)) && all(is.na(slot))
 }
 
 # Is `i` the sequence 1, ..., n? Compact sequences (1:n, seq_len(n)) know they

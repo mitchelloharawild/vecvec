@@ -593,3 +593,10 @@ test_that("other vectors combine with a subclass in either order", {
   expect_identical(vec_c(x, 3L), class_sub(list(1:3)))
   expect_identical(vec_c("a", x), class_sub(list("a", 1:2)))
 })
+
+test_that("an empty slice of logical and other values is mixed-type", {
+  expect_identical(vecvec(TRUE, 1L)[0], vecvec())
+  expect_identical(vec_c(vecvec(TRUE), .ptype = vecvec(TRUE, 1L)[0]), vecvec(TRUE))
+  # Missing values still have no type of their own
+  expect_identical(vecvec(NA, 1L)[0], vecvec(1L)[0])
+})

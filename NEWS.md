@@ -11,6 +11,10 @@
 * Types containing S7 objects are still the same type when read back from a file
   (e.g. with `readRDS()`), so combining them gives a single-type `vecvec`.
 
+* An empty slice of a `vecvec` of logical and other values, such as
+  `vecvec(TRUE, 1L)[0]`, no longer drops the logical type. Used as a prototype,
+  it converted `TRUE` to `1L`.
+
 * Combining a vector with a class extending `class_vecvec` using vctrs now works
   when the vector comes first, e.g. `vctrs::vec_c(1L, x)`.
 
