@@ -6,6 +6,8 @@
   `dplyr::bind_rows()` or `tidyr::unnest()`) is faster, as their common type is
   found without building a `vecvec` for each pair.
 
+* `c()` is faster for `vecvec`s, as it no longer validates the result.
+
 ## Bug fixes
 
 * Types containing S7 objects are still the same type when read back from a file

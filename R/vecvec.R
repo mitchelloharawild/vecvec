@@ -233,10 +233,9 @@ method(c, class_vecvec) <- function(..., recursive = FALSE) {
   ptype <- vv_typed_ptype(dots[[1L]])
   if (!is.null(ptype) && all(vapply(dots, function(v) !is.null(p <- vv_typed_ptype(v)) && vv_same_type(p, ptype), logical(1L)))) {
     data <- lapply(dots, function(v) {
-      d <- vv_data(v)
-      attr(d, "dim") <- NULL
-      attr(d, "dimnames") <- NULL
-      d
+      nms <- names(v)
+      attributes(v) <- if (!is.null(nms)) list(names = nms)
+      v
     })
     out <- if (any(vapply(data, function(d) !is.null(names(d)), logical(1L)))) {
       do.call(base::c, data)
@@ -255,9 +254,10 @@ method(c, class_vecvec) <- function(..., recursive = FALSE) {
   offset <- c(0L, cumsum(n_x)[-length(n_x)])
   i <- .mapply(function(v, j) vv_index(v) + j, list(dots, offset), NULL)
 
-  S7_class(..1)(
-    x = unlist(x, recursive = FALSE),
-    i = as.integer(unlist(i, use.names = FALSE))
+  new_vecvec(
+    unlist(x, recursive = FALSE),
+    as.integer(unlist(i, use.names = FALSE)),
+    class = S7_class(..1)
   )
 }
 
