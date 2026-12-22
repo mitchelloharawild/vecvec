@@ -44,7 +44,7 @@ method(vec_restore, class_vecvec) <- function(x, to, ...) {
   # A mixed-type prototype (as from vec_ptype()) doesn't depend on the types a
   # vecvec holds.
   if (vec_size(x) == 0L) {
-    return(S7_class(to)())
+    return(new_vecvec(class = S7_class(to)))
   }
 
   # Group rows by the stored vectors they index into (the same object, so
@@ -166,6 +166,12 @@ method(vec_proxy_compare, class_vecvec) <- function(x, ...) {
 }
 
 # prototypes
+# (as slicing the proxy to size zero, but faster)
+method(vec_ptype, class_vecvec) <- function(x, ...) {
+  if (!vv_is_single(x)) return(new_vecvec(class = S7_class(x)))
+  if (!is.null(attributes(vv_data(x)))) return(vec_slice(x, 0L))
+  vv_with_data(x, vector(typeof(x), 0L))
+}
 vec_ptype2_vecvec <- function(x, y, ...) {
   out <- if (is_vecvec(x)) x else y
   # The type of a single-type vecvec or other vector, NULL if mixed-type
