@@ -2,7 +2,40 @@
 
 ## vecvec (development version)
 
+### Improvements
+
+- Combining many `vecvec`s with vctrs (e.g. with
+  [`vctrs::vec_c()`](https://vctrs.r-lib.org/reference/vec_c.html),
+  [`dplyr::bind_rows()`](https://dplyr.tidyverse.org/reference/bind_rows.html)
+  or
+  [`tidyr::unnest()`](https://tidyr.tidyverse.org/reference/unnest.html))
+  is faster, as their common type is found without building a `vecvec`
+  for each pair.
+
+- [`c()`](https://rdrr.io/r/base/c.html) is faster for `vecvec`s, as it
+  no longer validates the result.
+
+### Bug fixes
+
+- Types containing S7 objects are still the same type when read back
+  from a file (e.g. with
+  [`readRDS()`](https://rdrr.io/r/base/readRDS.html)), so combining them
+  gives a single-type `vecvec`.
+
+- An empty slice of a `vecvec` of logical and other values, such as
+  `vecvec(TRUE, 1L)[0]`, no longer drops the logical type. Used as a
+  prototype, it converted `TRUE` to `1L`.
+
+- Combining a vector with a class extending `class_vecvec` using vctrs
+  now works when the vector comes first, e.g. `vctrs::vec_c(1L, x)`.
+
+- [`c()`](https://rdrr.io/r/base/c.html) keeps the names of mixed-type
+  `vecvec`s, and uses the names of its arguments as base
+  [`c()`](https://rdrr.io/r/base/c.html) does.
+
 ## vecvec 2.1.0
+
+CRAN release: 2026-12-22
 
 ### New features
 

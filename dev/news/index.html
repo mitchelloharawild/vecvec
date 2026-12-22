@@ -37,9 +37,21 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vecvec-development-version">vecvec (development version)<a class="anchor" aria-label="anchor" href="#vecvec-development-version"></a></h2>
+<div class="section level3">
+<h3 id="improvements-development-version">Improvements<a class="anchor" aria-label="anchor" href="#improvements-development-version"></a></h3>
+<ul><li><p>Combining many <code>vecvec</code>s with vctrs (e.g. with <code><a href="https://vctrs.r-lib.org/reference/vec_c.html" class="external-link">vctrs::vec_c()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">dplyr::bind_rows()</a></code> or <code><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">tidyr::unnest()</a></code>) is faster, as their common type is found without building a <code>vecvec</code> for each pair.</p></li>
+<li><p><code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> is faster for <code>vecvec</code>s, as it no longer validates the result.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li><p>Types containing S7 objects are still the same type when read back from a file (e.g. with <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS()</a></code>), so combining them gives a single-type <code>vecvec</code>.</p></li>
+<li><p>An empty slice of a <code>vecvec</code> of logical and other values, such as <code>vecvec(TRUE, 1L)[0]</code>, no longer drops the logical type. Used as a prototype, it converted <code>TRUE</code> to <code>1L</code>.</p></li>
+<li><p>Combining a vector with a class extending <code>class_vecvec</code> using vctrs now works when the vector comes first, e.g. <code>vctrs::vec_c(1L, x)</code>.</p></li>
+<li><p><code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> keeps the names of mixed-type <code>vecvec</code>s, and uses the names of its arguments as base <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> does.</p></li>
+</ul></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.0" id="vecvec-210">vecvec 2.1.0<a class="anchor" aria-label="anchor" href="#vecvec-210"></a></h2>
+<h2 class="pkg-version" data-toc-text="2.1.0" id="vecvec-210">vecvec 2.1.0<a class="anchor" aria-label="anchor" href="#vecvec-210"></a></h2><p class="text-muted">CRAN release: 2026-12-22</p>
 <div class="section level3">
 <h3 id="new-features-2-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-1-0"></a></h3>
 <ul><li>New <code><a href="../reference/new_vecvec.html">new_vecvec()</a></code> creates a <code>vecvec</code>, or an object of a class extending <code>class_vecvec</code>, without validation. It gives the same result as <code>class_vecvec(x, i)</code> but skips S7’s construction checks, for packages that create many short <code>vecvec</code>s from vectors already known to be valid.</li>
