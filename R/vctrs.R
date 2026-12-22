@@ -167,13 +167,15 @@ method(vec_proxy_compare, class_vecvec) <- function(x, ...) {
 
 # prototypes
 vec_ptype2_vecvec <- function(x, y, ...) {
-  # Combine prototypes rather than values: the prototype of a single-type
-  # vecvec keeps its type, which the common type keeps if it's the same.
-  px <- if (is_vecvec(x)) vv_ptype(x) else vecvec(vec_ptype(x))
-  py <- if (is_vecvec(y)) vv_ptype(y) else vecvec(vec_ptype(y))
-  out <- c(px, py)
-  vv_index(out) <- integer()
-  vv_ptype2_form(out, px, py)
+  out <- if (is_vecvec(x)) x else y
+  # The type of a single-type vecvec or other vector, NULL if mixed-type
+  key <- function(v) {
+    if (!is_vecvec(v)) return(vv_slot_key(vec_ptype(v)))
+    if (vv_is_single(v)) vv_typed_ptype(v)
+  }
+  kx <- key(x)
+  if (!is.null(kx) && vv_same_type(kx, key(y))) return(vv_ptype(out))
+  vv_rebuild(out, list(), integer())
 }
 
 # The common type of vecvecs is single-type only when all of them have that

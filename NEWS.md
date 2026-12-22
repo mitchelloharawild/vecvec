@@ -1,9 +1,18 @@
 # vecvec (development version)
 
+## Improvements
+
+* Combining many `vecvec`s with vctrs (e.g. with `vctrs::vec_c()`,
+  `dplyr::bind_rows()` or `tidyr::unnest()`) is faster, as their common type is
+  found without building a `vecvec` for each pair.
+
 ## Bug fixes
 
 * Types containing S7 objects are still the same type when read back from a file
   (e.g. with `readRDS()`), so combining them gives a single-type `vecvec`.
+
+* Combining a vector with a class extending `class_vecvec` using vctrs now works
+  when the vector comes first, e.g. `vctrs::vec_c(1L, x)`.
 
 # vecvec 2.1.0
 

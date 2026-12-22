@@ -569,3 +569,27 @@ test_that("vec_c/vec_rbind keep row order when storage is interleaved", {
   expect_equal(out$i, c(1:4, 99L, 1:4))
   expect_equal(format(out$v[5]), format(b))
 })
+
+# common types ---------------------------------------------------------------
+
+test_that("the common type is single-type only if both vectors have that type", {
+  i <- vecvec(1:2)
+  m <- vecvec(1L, "a")
+  expect_identical(vec_ptype2(i, vecvec(3L)), vecvec(integer()))
+  expect_identical(vec_ptype2(i, 3L), vecvec(integer()))
+  expect_identical(vec_ptype2(3L, i), vecvec(integer()))
+  expect_identical(vec_ptype2(i, vecvec("a")), vecvec())
+  expect_identical(vec_ptype2(i, 0.5), vecvec())
+  expect_identical(vec_ptype2(i, m), vecvec())
+  expect_identical(vec_ptype2(m, i), vecvec())
+  expect_identical(vec_ptype2(m, m), vecvec())
+})
+
+test_that("other vectors combine with a subclass in either order", {
+  class_sub <- S7::new_class("sub", package = "vecvectest", parent = class_vecvec)
+  vecvec_register(class_sub)
+  x <- class_sub(list(1:2))
+  expect_identical(vec_c(3L, x), class_sub(list(c(3L, 1:2))))
+  expect_identical(vec_c(x, 3L), class_sub(list(1:3)))
+  expect_identical(vec_c("a", x), class_sub(list("a", 1:2)))
+})
