@@ -396,3 +396,14 @@ test_that("single-type c(), rep(), is.na() and arithmetic match the plain vector
   expect_identical(vecvec(1:3) + 1L, vecvec(2:4))
   expect_identical(sqrt(vecvec(c(4, 9))), vecvec(c(2, 3)))
 })
+
+test_that("c() names its result as base c() does", {
+  expect_named(c(a = vecvec(1L), b = vecvec("x")), c("a", "b"))
+  expect_named(c(a = vecvec(1:2)), c("a1", "a2"))
+  expect_named(c(a = vecvec(1:2), vecvec("x")), c("a1", "a2", ""))
+  x <- vecvec(1L, "x")
+  names(x) <- c("p", "q")
+  expect_named(c(x, x), c("p", "q", "p", "q"))
+  expect_named(c(a = x), c("a.p", "a.q"))
+  expect_null(names(c(vecvec(1L), vecvec("x"))))
+})

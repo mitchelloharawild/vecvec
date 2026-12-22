@@ -20,6 +20,9 @@
 * Combining a vector with a class extending `class_vecvec` using vctrs now works
   when the vector comes first, e.g. `vctrs::vec_c(1L, x)`.
 
+* `c()` keeps the names of mixed-type `vecvec`s, and uses the names of its
+  arguments as base `c()` does.
+
 # vecvec 2.1.0
 
 ## New features

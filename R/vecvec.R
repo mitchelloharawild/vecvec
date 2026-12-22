@@ -225,7 +225,10 @@ method(`[[`, class_vecvec) <- function(x, i, ...) {
 # Combining methods
 # ------------------------------------------------------------------------------
 method(c, class_vecvec) <- function(..., recursive = FALSE) {
-  dots <- unname(rlang::list2(...))
+  dots <- rlang::list2(...)
+  outer <- names(dots)
+  if (!is.null(outer) && !any(nzchar(outer))) outer <- NULL
+  dots <- unname(dots)
   is_vv <- vapply(dots, is_vecvec, logical(1L))
   dots[!is_vv] <- lapply(dots[!is_vv], vecvec)
 
@@ -237,7 +240,8 @@ method(c, class_vecvec) <- function(..., recursive = FALSE) {
       attributes(v) <- if (!is.null(nms)) list(names = nms)
       v
     })
-    out <- if (any(vapply(data, function(d) !is.null(names(d)), logical(1L)))) {
+    names(data) <- outer
+    out <- if (!is.null(outer) || any(vapply(data, function(d) !is.null(names(d)), logical(1L)))) {
       do.call(base::c, data)
     } else {
       .Call("vecvec_concat", data, PACKAGE = "vecvec")
@@ -247,16 +251,21 @@ method(c, class_vecvec) <- function(..., recursive = FALSE) {
 
   # Read each input's slots once through the cheap internal accessor (`@x`
   # dispatches through S7), then offset each input's indices past the slots of
-  # the inputs before it. Collect indices as list elements so that a single
-  # zero-length input still unlists to integer() rather than NULL.
+  # the inputs before it. unlist() combines outer and inner names as base c().
   x <- lapply(dots, vv_slots)
   n_x <- vapply(x, function(s) sum(list_sizes(s)), integer(1L))
   offset <- c(0L, cumsum(n_x)[-length(n_x)])
-  i <- .mapply(function(v, j) vv_index(v) + j, list(dots, offset), NULL)
+  i <- .mapply(function(v, j) {
+    i <- vv_index(v)
+    nms <- names(i)
+    attributes(i) <- if (!is.null(nms)) list(names = nms)
+    i + j
+  }, list(dots, offset), NULL)
+  names(i) <- outer
 
   new_vecvec(
     unlist(x, recursive = FALSE),
-    as.integer(unlist(i, use.names = FALSE)),
+    unlist(i) %||% integer(),
     class = S7_class(..1)
   )
 }
